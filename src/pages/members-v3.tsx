@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import TopNav from '../components/homedesign/TopNav'
 import Footer from '../components/homedesign/Footer'
 
 export default function MembersV3() {
@@ -33,8 +32,7 @@ export default function MembersV3() {
 
   return (
     <div className="min-h-screen w-full bg-[#101114]">
-      <TopNav />
-      <main className="relative w-full pt-[61px]">
+      <main className="relative w-full">
         <iframe
           ref={frameRef}
           src="/sections/section-pocket-heroes/preview.html"

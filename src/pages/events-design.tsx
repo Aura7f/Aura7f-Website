@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Event } from '../lib/supabase';
-import TopNav from '../components/homedesign/TopNav';
 import FeaturedCarousel from '../components/eventsdesign/FeaturedCarousel';
 import EventsSectionTitle from '../components/eventsdesign/EventsSectionTitle';
 import EventsBoard, { EventDialog } from '../components/eventsdesign/EventsBoard';
@@ -30,7 +29,6 @@ export default function EventsDesign() {
         <div className="absolute inset-0 bg-black/45" />
       </div>
 
-      <TopNav />
       {/* <FeaturedCarousel events={featured} active={safeIndex} onIndexChange={onIndexChange} /> */}
       {/* <EventsSectionTitle /> */}
       <EventsBoard
