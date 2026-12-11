@@ -136,7 +136,7 @@ function ChronicleRow({ e, variant, flip }: { e: Event; variant: Variant; flip?:
             className="w-full shrink-0 sm:w-[340px]"
           />
         )}
-        <div className="min-w-0 flex-1 pt-1">
+        <div className="min-w-0 flex-1">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6b7f6b]">
             {eyebrow}
           </p>
@@ -146,13 +146,13 @@ function ChronicleRow({ e, variant, flip }: { e: Event; variant: Variant; flip?:
           <p className="mt-1 line-clamp-2 max-w-[640px] text-sm leading-relaxed text-[#5b4632]">
             {e.description}
           </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-4">
-          {rightText && <span className="text-[13px] font-medium text-[#8a7e74]">{rightText}</span>}
-          <span className={`${blackBtn} cursor-default`}>
-            Read Recap
-            <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-          </span>
+          <div className="mt-4 flex items-center gap-4">
+            <span className={`${blackBtn} cursor-default`}>
+              Read Recap
+              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+            </span>
+            {rightText && <span className="text-[13px] font-medium text-[#8a7e74]">{rightText}</span>}
+          </div>
         </div>
       </article>
     );
@@ -256,19 +256,26 @@ export default function EventsPq() {
 
       <main className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pb-24 pt-36 sm:px-8">
         {/* ------- hero ------- */}
-        <section className="mt-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a7e74]">
-            Featured Clan Event
-          </p>
-          <h1
-            style={pangaia}
-            className="mt-4 text-[clamp(52px,7.5vw,96px)] font-light leading-[0.98] tracking-[-0.03em] text-[#24201f]"
-          >
-            Events of <em className="italic text-[#6d5477]">Aura 7F</em>
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-[#5b4632]">
-            Explore upcoming siege hackathons, tech workshops, and clan wars.
-          </p>
+        <section className="mt-4 grid items-center gap-10 lg:grid-cols-[0.9fr_1.3fr]">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a7e74]">
+              Featured Clan Event
+            </p>
+            <h1
+              style={pangaia}
+              className="mt-4 text-[clamp(52px,7.5vw,96px)] font-light leading-[0.98] tracking-[-0.03em] text-[#24201f]"
+            >
+              Aura <em className="italic text-[#6d5477]">Events</em>
+            </h1>
+            <p className="mt-5 max-w-[520px] text-lg leading-relaxed text-[#5b4632]">
+              Explore upcoming siege hackathons, tech workshops, and clan wars.
+            </p>
+          </div>
+          <img
+            src="https://raw.githubusercontent.com/Aura7f/website-resources/refs/heads/main/aura-events.webp"
+            alt="Aura Events"
+            className="mx-auto w-full max-w-md sm:max-w-lg lg:max-w-none"
+          />
         </section>
 
         {loading ? (
