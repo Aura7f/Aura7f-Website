@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Github, Menu, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Github, Sparkles } from 'lucide-react';
 import { projects } from './Projects';
 
 const illustrationStyles = [
@@ -12,44 +12,8 @@ const illustrationStyles = [
 ];
 
 export default function ProjectsV3() {
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
-
     return (
         <>
-        <nav className="projects-v3-nav" aria-label="Main navigation">
-            <a className="projects-v3-nav-brand" href="/home-design" aria-label="Aura 7F home">
-                <img src="/navicon.png" alt="" />
-                <span>AURA <strong>7F</strong></span>
-            </a>
-            <div className="projects-v3-nav-links">
-                <a className="projects-v3-nav-link" href="/home-design">Home</a>
-                <a className="projects-v3-nav-link" href="/members-v3">Members</a>
-                <a className="projects-v3-nav-link" href="/events-design">Events</a>
-                <a className="projects-v3-nav-link" href="/newprojects-v3" aria-current="page">Projects</a>
-                <a className="projects-v3-nav-link" href="/about">About</a>
-                <a className="projects-v3-nav-login" href="/login-design">Login</a>
-            </div>
-            <button
-                className="projects-v3-nav-toggle"
-                type="button"
-                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                aria-expanded={isMobileMenuOpen}
-                aria-controls="projects-v3-mobile-menu"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-                {isMobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
-            </button>
-            {isMobileMenuOpen && (
-                <div className="projects-v3-mobile-menu" id="projects-v3-mobile-menu">
-                    <a href="/home-design" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
-                    <a href="/members-v3" onClick={() => setIsMobileMenuOpen(false)}>Members</a>
-                    <a href="/events-design" onClick={() => setIsMobileMenuOpen(false)}>Events</a>
-                    <a href="/newprojects-v3" aria-current="page" onClick={() => setIsMobileMenuOpen(false)}>Projects</a>
-                    <a href="/about" onClick={() => setIsMobileMenuOpen(false)}>About</a>
-                    <a href="/login-design" onClick={() => setIsMobileMenuOpen(false)}>Login</a>
-                </div>
-            )}
-        </nav>
         <main className="projects-v3">
             <style>{`
                 @font-face {

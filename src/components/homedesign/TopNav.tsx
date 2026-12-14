@@ -11,9 +11,14 @@ export default function TopNav() {
   // members-v3 / home-pq (cream canvas) and members-coc (sky canvas) sit on
   // light backgrounds — use light frosted glass there, dark glass elsewhere.
   const isLight =
+    location.pathname === '/' ||
+    location.pathname === '/home' ||
     location.pathname.startsWith('/members-v3') ||
     location.pathname.startsWith('/members-coc') ||
     location.pathname.startsWith('/home-pq') ||
+    location.pathname.startsWith('/newprojects-v3') ||
+    location.pathname.startsWith('/about-pq') ||
+    location.pathname === '/about' ||
     location.pathname.startsWith('/events-pq');
 
   useEffect(() => {
@@ -44,15 +49,21 @@ export default function TopNav() {
   };
 
   const navLinks = [
-    { label: 'Home', href: '/home-pq' },
+    { label: 'Home', href: '/' },
     { label: 'Members', href: '/members-v3' },
     { label: 'Events', href: '/events-pq' },
-    { label: 'Projects', href: '/projects' },
+    { label: 'Projects', href: '/newprojects-v3' },
     { label: 'About', href: '/about' },
   ];
 
+  // HomePq landing renders at `/` and `/home` (alias `/home-pq`).
+  const isLinkActive = (href: string) =>
+    href === '/'
+      ? location.pathname === '/' || location.pathname === '/home' || location.pathname.startsWith('/home-pq')
+      : location.pathname.startsWith(href);
+
   /* sliding pill indicator (desktop track + mobile panel) */
-  const activeHref = navLinks.find((l) => location.pathname.startsWith(l.href))?.href;
+  const activeHref = navLinks.find((l) => isLinkActive(l.href))?.href;
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const mobileLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
@@ -160,7 +171,7 @@ export default function TopNav() {
         {/* top sheen highlight */}
         <span className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
 
-        <Link to="/home-pq" className="ml-2 flex shrink-0 items-center gap-2.5 transition-transform duration-300 hover:scale-105 sm:ml-3">
+        <Link to="/" className="ml-2 flex shrink-0 items-center gap-2.5 transition-transform duration-300 hover:scale-105 sm:ml-3">
           <img
             src="/navicon.png"
             alt="Aura-7F"
@@ -184,7 +195,7 @@ export default function TopNav() {
             }}
           />
           {navLinks.map((l) => {
-            const isActive = location.pathname.startsWith(l.href);
+            const isActive = isLinkActive(l.href);
             return (
               <Link
                 key={l.label}
@@ -228,7 +239,7 @@ export default function TopNav() {
               }}
             />
             {navLinks.map((l) => {
-              const isActive = location.pathname.startsWith(l.href);
+              const isActive = isLinkActive(l.href);
               return (
                 <Link
                   key={l.label}

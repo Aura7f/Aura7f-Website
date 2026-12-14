@@ -14,7 +14,7 @@ function RouteSEO() {
   if (path === '/' || path === '/home' || path === '/newhome' || path === '/home-v3' || path === '/home-design' || path === '/kingdomhome' || path === '/betterhome') {
     title = 'Aura-7F | BashClan 1 of Byte Bash Blitz'
     description = 'Aura-7F (Aura 7f / Aura) is BashClan 1 of the 4 BashClans in Byte Bash Blitz (ByteBashBlitz). Home of the Bashers. Join us for hackathons, open-source projects, and tech workshops.'
-  } else if (path === '/about') {
+  } else if (path === '/about' || path === '/about-pq') {
     title = 'About Aura-7F | BashClan 1 Vision & Team'
     description = 'Learn about Aura-7F (Aura 7f), BashClan 1 of 4 BashClans in Byte Bash Blitz (ByteBashBlitz). Discover our mission, clan principles, and leadership.'
     keywords = 'about aura7f, aura 7f about, aura7f bashclan, bashclan 1, byte bash blitz, bytebashblitz, bashers, aura7f.in'
@@ -30,7 +30,7 @@ function RouteSEO() {
     title = 'Login | Aura-7F BashClan 1'
     description = 'Sign in to Aura-7F (BashClan 1 of Byte Bash Blitz) with Discord or your clan credentials.'
     keywords = 'aura7f login, aura 7f sign in, discord login, bashclan 1, byte bash blitz login'
-  } else if (path === '/projects' || path === '/newprojects') {
+  } else if (path === '/projects' || path === '/newprojects' || path === '/newprojects-v3') {
     title = 'Projects & Code Relics | Aura-7F BashClan 1'
     description = 'Browse innovative software projects, tools, and open-source relics forged by Bashers in Aura-7F (BashClan 1 of Byte Bash Blitz).'
     keywords = 'aura7f projects, aura 7f code, byte bash blitz projects, bytebashblitz, bashers projects, open source, bashclan 1'
@@ -86,7 +86,9 @@ const NewMembers = React.lazy(() => import('./pages/NewMembers'))
 const MembersV3 = React.lazy(() => import('./pages/members-v3'))
 const MembersCoc = React.lazy(() => import('./pages/members-coc'))
 const HomePq = React.lazy(() => import('./pages/home-pq'))
+const AboutPq = React.lazy(() => import('./pages/about-pq'))
 const EventsPq = React.lazy(() => import('./pages/events-pq'))
+const ProjectsV3 = React.lazy(() => import('./pages/projects-v3'))
 const AdminDashboard = React.lazy(() => import('./pages/AdminDashboard'))
 const GuestDashboard = React.lazy(() => import('./pages/GuestDashboard'))
 const Data = React.lazy(() => import('./pages/Data'))
@@ -106,6 +108,14 @@ import { ThemeProvider } from './contexts/ThemeContext'
 function AppContent() {
   const location = useLocation()
 
+  // HomePq (Pocket Quest) is the initial landing page: it renders at `/`
+  // (and `/home`), with `/home-pq` kept as an alias.
+  const isPqHomeRoute = location.pathname === '/' || location.pathname === '/home'
+
+  // AboutPq (Pocket Quest theme, same as members-v3) renders at `/about`
+  // (alias `/about-pq`), replacing the legacy dark About page.
+  const isPqAboutRoute = location.pathname === '/about' || location.pathname.startsWith('/about-pq')
+
   const hideNavAndFooter = location.pathname.startsWith('/quiz/take') ||
     location.pathname.startsWith('/quiz/live') ||
     location.pathname.startsWith('/admin/quiz/host') ||
@@ -119,7 +129,10 @@ function AppContent() {
     location.pathname.startsWith('/members-v3') ||
     location.pathname.startsWith('/members-coc') ||
     location.pathname.startsWith('/home-pq') ||
+    isPqHomeRoute ||
+    isPqAboutRoute ||
     location.pathname.startsWith('/events-pq') ||
+    location.pathname.startsWith('/newprojects-v3') ||
     location.pathname.startsWith('/menbers-v3') ||
     location.pathname.startsWith('/login-design') ||
     location.pathname.startsWith('/registration-design') ||
@@ -138,7 +151,10 @@ function AppContent() {
   // stays mounted/visible across page transitions (no per-page flicker).
   const showTopNav =
     location.pathname.startsWith('/home-pq') ||
+    isPqHomeRoute ||
+    isPqAboutRoute ||
     location.pathname.startsWith('/events-pq') ||
+    location.pathname.startsWith('/newprojects-v3') ||
     location.pathname.startsWith('/members-coc') ||
     location.pathname.startsWith('/members-v3') ||
     location.pathname.startsWith('/menbers-v3') ||
@@ -173,7 +189,7 @@ function AppContent() {
             COLOR_UPDATE_SPEED={8}
           /> */}
           {/* Fixed full-viewport background (Hyperspeed on home, Visuals elsewhere) */}
-          {location.pathname === '/home' || location.pathname === '/about' || location.pathname === '/milestones' || location.pathname.startsWith('/profile/') ? (
+          {location.pathname === '/milestones' || location.pathname.startsWith('/profile/') ? (
             <div className="fixed inset-0 -z-10 pointer-events-none">
               <StarfieldBackground />
             </div>
@@ -189,7 +205,9 @@ function AppContent() {
             <div className="fixed inset-0 -z-10 pointer-events-none">
               <HackerBackground color="#776c07" fontSize={16} speed={0.8} />
             </div>
-          ) : location.pathname === '/gallery' || location.pathname === '/newgallery' || location.pathname === '/newevents' || location.pathname === '/newprojects' || location.pathname === '/newmembers' || location.pathname.startsWith('/registration') || location.pathname.startsWith('/admindashboard') || location.pathname.startsWith('/guestdashboard') || location.pathname.startsWith('/newhome') || location.pathname.startsWith('/home-v3') || location.pathname.startsWith('/home-design') || location.pathname.startsWith('/events-design') || location.pathname.startsWith('/members-design') || location.pathname.startsWith('/members-v3') || location.pathname.startsWith('/menbers-v3') || location.pathname.startsWith('/members-coc') || location.pathname.startsWith('/home-pq') || location.pathname.startsWith('/events-pq') || location.pathname.startsWith('/login-design') || location.pathname.startsWith('/registration-design') || location.pathname.startsWith('/privacy-policy') || location.pathname.startsWith('/betterhome') || location.pathname.startsWith('/kingdomhome') || location.pathname.startsWith('/base') || location.pathname.startsWith('/newbase') ? (
+          ) : location.pathname === '/gallery' || location.pathname === '/newgallery' || location.pathname === '/newevents' || location.pathname === '/newprojects' || location.pathname === '/newmembers' || location.pathname.startsWith('/registration') || location.pathname.startsWith('/admindashboard') || location.pathname.startsWith('/guestdashboard') || location.pathname.startsWith('/newhome') || location.pathname.startsWith('/home-v3') || location.pathname.startsWith('/home-design') || location.pathname.startsWith('/events-design') || location.pathname.startsWith('/members-design') || location.pathname.startsWith('/members-v3') || location.pathname.startsWith('/menbers-v3') || location.pathname.startsWith('/members-coc') || location.pathname.startsWith('/home-pq') ||
+    isPqHomeRoute ||
+    isPqAboutRoute || location.pathname.startsWith('/events-pq') || location.pathname.startsWith('/newprojects-v3') || location.pathname.startsWith('/login-design') || location.pathname.startsWith('/registration-design') || location.pathname.startsWith('/privacy-policy') || location.pathname.startsWith('/betterhome') || location.pathname.startsWith('/kingdomhome') || location.pathname.startsWith('/base') || location.pathname.startsWith('/newbase') ? (
             null
           ) : (
             <div className="fixed inset-0 -z-10 pointer-events-none">
@@ -197,12 +215,24 @@ function AppContent() {
             </div>
           )}
           {!hideNavAndFooter && <Header />}
-          <main className={`${location.pathname === '/gallery' || location.pathname === '/newgallery' || location.pathname === '/newevents' || location.pathname === '/newprojects' || location.pathname === '/newmembers' || location.pathname.startsWith('/registration') || location.pathname.startsWith('/admindashboard') || location.pathname.startsWith('/guestdashboard') || location.pathname.startsWith('/newhome') || location.pathname.startsWith('/home-v3') || location.pathname.startsWith('/home-design') || location.pathname.startsWith('/events-design') || location.pathname.startsWith('/members-design') || location.pathname.startsWith('/members-v3') || location.pathname.startsWith('/menbers-v3') || location.pathname.startsWith('/members-coc') || location.pathname.startsWith('/home-pq') || location.pathname.startsWith('/events-pq') || location.pathname.startsWith('/login-design') || location.pathname.startsWith('/registration-design') || location.pathname.startsWith('/privacy-policy') || location.pathname.startsWith('/betterhome') || location.pathname.startsWith('/kingdomhome') || location.pathname.startsWith('/base') || location.pathname.startsWith('/newbase') ? 'w-full' : 'container mx-auto px-3 sm:px-6'} ${hideNavAndFooter ? 'pt-0 pb-0' : 'pt-20 pb-1 md:pb-2 lg:pb-2'} min-h-screen ${location.pathname.startsWith('/members-v3') || location.pathname.startsWith('/menbers-v3') || location.pathname.startsWith('/members-coc') || location.pathname.startsWith('/events-pq') ? 'overflow-visible' : 'overflow-hidden'}`}>
-            <div className={`${location.pathname === '/gallery' || location.pathname === '/newgallery' || location.pathname === '/newevents' || location.pathname === '/newprojects' || location.pathname === '/newmembers' || location.pathname.startsWith('/registration') || location.pathname.startsWith('/admindashboard') || location.pathname.startsWith('/guestdashboard') ? 'max-w-[95rem]' : (location.pathname.startsWith('/newhome') || location.pathname.startsWith('/home-v3') || location.pathname.startsWith('/home-design') || location.pathname.startsWith('/events-design') || location.pathname.startsWith('/members-design') || location.pathname.startsWith('/members-v3') || location.pathname.startsWith('/menbers-v3') || location.pathname.startsWith('/members-coc') || location.pathname.startsWith('/home-pq') || location.pathname.startsWith('/events-pq') || location.pathname.startsWith('/login-design') || location.pathname.startsWith('/registration-design') || location.pathname.startsWith('/privacy-policy') || location.pathname.startsWith('/betterhome') || location.pathname.startsWith('/kingdomhome') || location.pathname.startsWith('/base') || location.pathname.startsWith('/newbase')) ? 'w-full max-w-none' : 'max-w-6xl'} mx-auto p-0 relative z-20`}>
+          <main className={`${location.pathname === '/gallery' || location.pathname === '/newgallery' || location.pathname === '/newevents' || location.pathname === '/newprojects' || location.pathname === '/newmembers' || location.pathname.startsWith('/registration') || location.pathname.startsWith('/admindashboard') || location.pathname.startsWith('/guestdashboard') || location.pathname.startsWith('/newhome') || location.pathname.startsWith('/home-v3') || location.pathname.startsWith('/home-design') || location.pathname.startsWith('/events-design') || location.pathname.startsWith('/members-design') || location.pathname.startsWith('/members-v3') || location.pathname.startsWith('/menbers-v3') || location.pathname.startsWith('/members-coc') || location.pathname.startsWith('/home-pq') ||
+    isPqHomeRoute ||
+    isPqAboutRoute || location.pathname.startsWith('/events-pq') || location.pathname.startsWith('/newprojects-v3') || location.pathname.startsWith('/login-design') || location.pathname.startsWith('/registration-design') || location.pathname.startsWith('/privacy-policy') || location.pathname.startsWith('/betterhome') || location.pathname.startsWith('/kingdomhome') || location.pathname.startsWith('/base') || location.pathname.startsWith('/newbase') ? 'w-full' : 'container mx-auto px-3 sm:px-6'} ${hideNavAndFooter ? 'pt-0 pb-0' : 'pt-20 pb-1 md:pb-2 lg:pb-2'} min-h-screen ${location.pathname.startsWith('/members-v3') || location.pathname.startsWith('/menbers-v3') || location.pathname.startsWith('/members-coc') || location.pathname.startsWith('/events-pq') || location.pathname.startsWith('/newprojects-v3') ? 'overflow-visible' : 'overflow-hidden'}`}>
+            <div className={`${location.pathname === '/gallery' || location.pathname === '/newgallery' || location.pathname === '/newevents' || location.pathname === '/newprojects' || location.pathname === '/newmembers' || location.pathname.startsWith('/registration') || location.pathname.startsWith('/admindashboard') || location.pathname.startsWith('/guestdashboard') ? 'max-w-[95rem]' : (location.pathname.startsWith('/newhome') || location.pathname.startsWith('/home-v3') || location.pathname.startsWith('/home-design') || location.pathname.startsWith('/events-design') || location.pathname.startsWith('/members-design') || location.pathname.startsWith('/members-v3') || location.pathname.startsWith('/menbers-v3') || location.pathname.startsWith('/members-coc') || location.pathname.startsWith('/home-pq') ||
+    isPqHomeRoute ||
+    isPqAboutRoute || location.pathname.startsWith('/events-pq') || location.pathname.startsWith('/newprojects-v3') || location.pathname.startsWith('/login-design') || location.pathname.startsWith('/registration-design') || location.pathname.startsWith('/privacy-policy') || location.pathname.startsWith('/betterhome') || location.pathname.startsWith('/kingdomhome') || location.pathname.startsWith('/base') || location.pathname.startsWith('/newbase')) ? 'w-full max-w-none' : 'max-w-6xl'} mx-auto p-0 relative z-20`}>
               <div key={location.pathname} className="animate-[pageIn_0.45s_ease]">
               <Routes>
-                <Route path="/" element={<Navigate to="/home" replace />} />
-                <Route path="/home" element={<Home />} />
+                <Route path="/" element={
+                  <React.Suspense fallback={<div className="fixed inset-0 z-[100] h-screen w-screen bg-[#f3f0e9]" />}>
+                    <HomePq />
+                  </React.Suspense>
+                } />
+                <Route path="/home" element={
+                  <React.Suspense fallback={<div className="fixed inset-0 z-[100] h-screen w-screen bg-[#f3f0e9]" />}>
+                    <HomePq />
+                  </React.Suspense>
+                } />
                 <Route path="/betterhome" element={<BetterHome />} />
                 <Route path="/kingdomhome" element={<KingdomHome />} />
                 <Route path="/newhome" element={<NewHome />} />
@@ -241,6 +271,11 @@ function AppContent() {
                     <EventsPq />
                   </React.Suspense>
                 } />
+                <Route path="/newprojects-v3" element={
+                  <React.Suspense fallback={<div className="fixed inset-0 z-[100] h-screen w-screen bg-[#f4efe4]" />}>
+                    <ProjectsV3 />
+                  </React.Suspense>
+                } />
                 <Route path="/menbers-v3" element={
                   <Navigate to="/members-v3" replace />
                 } />
@@ -266,7 +301,16 @@ function AppContent() {
                 } />
                 <Route path="/base" element={<BaseUI />} />
                 <Route path="/newbase" element={<NewBase />} />
-                <Route path="/about" element={<About />} />
+                <Route path="/about" element={
+                  <React.Suspense fallback={<div className="fixed inset-0 z-[100] h-screen w-screen bg-[#f3f0e9]" />}>
+                    <AboutPq />
+                  </React.Suspense>
+                } />
+                <Route path="/about-pq" element={
+                  <React.Suspense fallback={<div className="fixed inset-0 z-[100] h-screen w-screen bg-[#f3f0e9]" />}>
+                    <AboutPq />
+                  </React.Suspense>
+                } />
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/milestones" element={<Milestones />} />
                 <Route path="/members" element={<Members />} />
@@ -327,7 +371,7 @@ function AppContent() {
                 <Route path="/quiz/results/:attemptId" element={<QuizResults />} />
                 <Route path="/quiz/leaderboard" element={<QuizLeaderboard />} />
                 <Route path="/admin/quiz/host/:id" element={<LiveQuizHost />} />
-                <Route path="*" element={<Navigate to="/home" replace />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
               </div>
             </div>

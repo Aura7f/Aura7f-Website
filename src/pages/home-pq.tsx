@@ -150,7 +150,7 @@ export default function HomePq() {
                 Meet the Clan
                 <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
               </Link>
-              <Link to="/events-design" className={ghostBtn}>
+              <Link to="/events-pq" className={ghostBtn}>
                 See Events
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
               </Link>
@@ -232,10 +232,15 @@ export default function HomePq() {
             The portal is open. Join our ranks to forge new realities and attain eternal glory
             in the archives of the web.
           </p>
-          <Link to="/about" className={`${primaryBtn} mt-8`}>
+          <a
+            href="https://discord.gg/TpEDzzBPf"
+            target="_blank"
+            rel="noreferrer"
+            className={`${primaryBtn} mt-8`}
+          >
             Let the Journey Begin
             <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-          </Link>
+          </a>
         </section>
       </main>
 
