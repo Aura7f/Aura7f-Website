@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ShieldCheck, Sparkles, Swords } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
-import TopNav from '../components/homedesign/TopNav';
 import Footer from '../components/homedesign/Footer';
 
 const DISCORD_CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID;
@@ -122,7 +121,6 @@ export default function LoginDesign() {
         <div className="absolute inset-0 bg-black/70" />
       </div>
 
-      <TopNav />
 
       <main className="relative z-10 flex min-h-screen items-center justify-center px-4 pb-24 pt-32">
         <div className="w-full max-w-md">

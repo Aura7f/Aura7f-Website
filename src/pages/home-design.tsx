@@ -1,5 +1,4 @@
 import React from 'react';
-import TopNav from '../components/homedesign/TopNav';
 import HeroSection from '../components/homedesign/HeroSection';
 import ClanProfile from '../components/homedesign/ClanProfile';
 import Footer from '../components/homedesign/Footer';
@@ -17,7 +16,6 @@ export default function HomeDesign() {
         <div className="absolute inset-0 bg-black/30" />
       </div>
 
-      <TopNav />
       <HeroSection />
       <ClanProfile />
       <Footer />

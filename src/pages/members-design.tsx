@@ -1,5 +1,4 @@
 import React from 'react';
-import TopNav from '../components/homedesign/TopNav';
 import Footer from '../components/homedesign/Footer';
 import MembersBoard from '../components/membersdesign/MembersBoard';
 import useMembersData from '../components/membersdesign/useMembersData';
@@ -20,7 +19,6 @@ export default function MembersDesign() {
         <div className="absolute inset-0 bg-black/45" />
       </div>
 
-      <TopNav />
       <MembersBoard
         captains={captains}
         rest={rest}

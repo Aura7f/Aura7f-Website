@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Camera, Film, ShieldCheck, Users } from 'lucide-react';
-import TopNav from '../components/homedesign/TopNav';
 import Footer from '../components/homedesign/Footer';
 
 const SECTIONS: { title: string; body: string[] }[] = [
@@ -92,7 +91,6 @@ export default function PrivacyPolicy() {
         <div className="absolute inset-0 bg-black/60" />
       </div>
 
-      <TopNav />
 
       <main className="relative z-10 mx-auto w-full max-w-4xl px-4 pb-24 pt-28 sm:px-6">
         <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#f4d03f]">Legal scroll</span>

@@ -16,7 +16,6 @@ import { Event, supabase } from '../lib/supabase';
 import { getAvailableSlots, bookSlot } from '../lib/slotApi';
 import { formatTime12h, isRegistrationClosed, registrationDeadline } from '../lib/utils';
 import { getGoogleSheetsConfig, sendDataToGoogleSheetWebhook } from '../lib/googleSheetsApi';
-import TopNav from '../components/homedesign/TopNav';
 import Footer from '../components/homedesign/Footer';
 
 const fieldClass =
@@ -305,7 +304,6 @@ export default function RegistrationDesign() {
           <img src="/bg-meta.png" alt="" className="h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-black/50" />
         </div>
-        <TopNav />
         <div className="relative z-10 flex min-h-screen items-center justify-center">
           <span className="h-12 w-12 animate-spin rounded-full border-4 border-[#f4d03f]/25 border-t-[#f4d03f]" />
         </div>
@@ -320,7 +318,6 @@ export default function RegistrationDesign() {
           <img src="/bg-meta.png" alt="" className="h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-black/50" />
         </div>
-        <TopNav />
         <div className="relative z-10 flex min-h-screen flex-col items-center justify-center gap-6 px-4">
           <h1 className="text-3xl font-black uppercase tracking-[0.15em] text-white">Quest not found</h1>
           <button
@@ -342,7 +339,6 @@ export default function RegistrationDesign() {
         <div className="absolute inset-0 bg-black/50" />
       </div>
 
-      <TopNav />
 
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-28 sm:px-6">
         <button

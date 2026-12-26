@@ -92,8 +92,25 @@ export default function About() {
             </AnimateOnView>
           </div>
 
-          {/* Bottom: Definitions Grid */}
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto pt-8">
+        </div>
+      </section>
+
+      {/* About Clan Section - Aura & 7F Meaning */}
+      <section className="px-4 relative z-10">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <AnimateOnView animation="a-fade-up">
+              <h2 className="text-3xl sm:text-5xl font-cinzel font-bold text-white">
+                About <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-600">Clan</span>
+              </h2>
+              <p className="text-slate-400 font-lato mt-4 max-w-xl mx-auto">
+                The meaning behind our name — the radiant light we carry, and the limit we chase.
+              </p>
+              <div className="h-1 w-24 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto rounded-full mt-6"></div>
+            </AnimateOnView>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <AnimateOnView animation="a-fade-up" style={{ transitionDelay: '600ms' }}>
               <div className="p-8 rounded-[2rem] border border-amber-500/10 bg-slate-950/40 backdrop-blur-xl group hover:border-amber-500/40 transition-all duration-500 hover:-translate-y-2 shadow-2xl h-full text-left relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -119,12 +136,11 @@ export default function About() {
                     <Zap size={28} />
                   </div>
                   <h3 className="text-3xl font-cinzel font-bold mb-3 text-white">7F</h3>
-                  <p className="text-base text-slate-400 font-lato leading-relaxed">The pinnacle of hexadecimal energy. A sacred symbol representing the absolute limit of positive potential and craft.</p>
+                  <p className="text-base text-slate-400 font-lato leading-relaxed">The pinnacle of hexadecimal energy. A sacred symbol representing the absolute limit of positive potential and craft — sevenfold, always.</p>
                 </div>
               </div>
             </AnimateOnView>
           </div>
-
         </div>
       </section>
 

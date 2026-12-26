@@ -49,11 +49,11 @@ export default function Footer() {
             </h3>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-1">
               {[
-                { label: 'Home', href: '/home' },
+                { label: 'Home', href: '/' },
                 { label: 'About', href: '/about' },
-                { label: 'Members', href: '/members-design' },
-                { label: 'Events', href: '/events' },
-                { label: 'Projects', href: '/projects' },
+                { label: 'Members', href: '/members-v3' },
+                { label: 'Events', href: '/events-pq' },
+                { label: 'Projects', href: '/newprojects-v3' },
                 { label: 'Gallery', href: '/gallery' },
                 { label: 'Milestones', href: '/milestones' },
                 { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -106,7 +106,7 @@ export default function Footer() {
               Wars, hackathons and live quizzes. Bring your build to the gates.
             </p>
             <a
-              href="/events"
+              href="/events-pq"
               className="mt-4 inline-flex rounded-lg bg-[#f4d03f] px-4 py-2 text-[10px] font-black uppercase tracking-widest text-black transition-colors hover:bg-[#e0be36]"
             >
               View Quests
