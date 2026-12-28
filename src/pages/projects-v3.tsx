@@ -1,15 +1,125 @@
 import React from 'react';
-import { ArrowUpRight, Github, Sparkles } from 'lucide-react';
-import { projects } from './Projects';
+import { ArrowUpRight, Github, Globe, Layout, Server, Sparkles } from 'lucide-react';
 
-const illustrationStyles = [
-    { background: 'linear-gradient(135deg, #f2d9ce 0%, #f0c9b9 100%)', accent: '#a65b45' },
-    { background: 'linear-gradient(135deg, #d8e3d5 0%, #c3d9c6 100%)', accent: '#58775d' },
-    { background: 'linear-gradient(135deg, #e1daeb 0%, #d3c6e3 100%)', accent: '#72578e' },
-    { background: 'linear-gradient(135deg, #d8e4ea 0%, #c5dbe3 100%)', accent: '#4d7888' },
-    { background: 'linear-gradient(135deg, #eee2c5 0%, #e8d7aa 100%)', accent: '#947535' },
-    { background: 'linear-gradient(135deg, #ebd7df 0%, #e3c3d3 100%)', accent: '#925d77' },
+type Project = {
+    title: string;
+    description: string;
+    tags: string[];
+    icon: React.ReactNode;
+    link: string;
+    github: string;
+    art: {
+        background: string;
+        accent: string;
+    };
+};
+
+const projects: Project[] = [
+    {
+        title: 'Bash Ballot',
+        description: 'Platform for voting and managing elections for all the bash clans.',
+        tags: ['React', 'Python', 'MYSQL'],
+        icon: <Globe className="text-amber-400" />,
+        link: '',
+        github: 'https://github.com/Byte-Bash-Blitz/Bash-Ballot',
+        art: { background: 'linear-gradient(135deg, #fabea4 0%, #f7ac7e 100%)', accent: '#ffaa00' }
+    },
+    {
+        title: 'Social x',
+        description: 'Social media platform with stories and posts features.',
+        tags: ['React', 'Python', 'MYSQL'],
+        icon: <Globe className="text-amber-400" />,
+        link: '',
+        github: 'https://github.com/lifnanshijo/socialix',
+        art: { background: 'linear-gradient(135deg, #b9e1ad 0%, #86ce8f 100%)', accent: '#58775d' }
+    },
+    {
+        title: 'Beelert',
+        description: 'A custom bot for discord that work like an ai, reminder and track the members time spending in the server.',
+        tags: ['Node.js', 'Supabase'],
+        icon: <Layout className="text-purple-400" />,
+        link: '#',
+        github: 'https://github.com/Lethinkj/BeeLert',
+        art: { background: 'linear-gradient(135deg, #cdbbe6 0%, #a685cf 100%)', accent: '#72578e' }
+    },
+    {
+        title: 'Eventify',
+        description: 'A website for a event registration and tracking system.',
+        tags: ['React', 'Node.js', 'Supabase'],
+        icon: <Server className="text-cyan-400" />,
+        link: '#',
+        github: 'https://github.com/shaniya-v/church-registration',
+        art: { background: 'linear-gradient(135deg, #b6d0dd 0%, #7bb6cb 100%)', accent: '#4d7888' }
+    },
+    {
+        title: 'Aura Chat',
+        description: 'Website for socializing with friends and chill with spotify and mimick youtube shorts.',
+        tags: ['React', 'Python', 'MYSQL', 'Tailwind CSS', 'APIs'],
+        icon: <Globe className="text-amber-400" />,
+        link: '#',
+        github: 'https://github.com/AnitusA/Aurachat',
+        art: { background: 'linear-gradient(135deg, #ecd399 0%, #edc350 100%)', accent: '#947535' }
+    },
+    {
+        title: 'Bash x Code',
+        description: 'A coding platform for learning and practicing coding.',
+        tags: ['React', 'Node.js', 'Supabase'],
+        icon: <Layout className="text-purple-400" />,
+        link: '#',
+        github: 'https://github.com/Lethinkj/BashXCode',
+        art: { background: 'linear-gradient(135deg, #f28eb6 0%, #dc609e 100%)', accent: '#925d77' }
+    },
 ];
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+    const liveLink = project.link && project.link !== '#';
+
+    return (
+        <article className="projects-v3-card">
+            <div
+                className="projects-v3-art"
+                style={{
+                    background: `radial-gradient(ellipse at 28% 18%, #fff8ed80 0%, transparent 60%), ${project.art.background}`,
+                    '--art-accent': project.art.accent,
+                } as React.CSSProperties}
+                aria-hidden="true"
+            >
+                <span className="projects-v3-art-index">{String(index + 1).padStart(2, '0')}</span>
+                <div className="projects-v3-art-icon">
+                    <div>{project.icon}</div>
+                </div>
+            </div>
+            <div className="projects-v3-card-body">
+                <h2>{project.title}</h2>
+                <p className="projects-v3-description">{project.description}</p>
+                <div className="projects-v3-card-meta">
+                    <div className="projects-v3-tags" aria-label="Technology stack">
+                        {project.tags.map((tag) => (
+                            <span className="projects-v3-tag" key={tag}>{tag}</span>
+                        ))}
+                    </div>
+                    <div className="projects-v3-links">
+                        {liveLink && (
+                            <a className="projects-v3-link" href={project.link} target="_blank" rel="noopener noreferrer">
+                                Visit project <ArrowUpRight aria-hidden="true" />
+                            </a>
+                        )}
+                    </div>
+                    <a
+                        className="projects-v3-link projects-v3-source"
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`View ${project.title} on GitHub`}
+                        aria-label={`View ${project.title} on GitHub`}
+                    >
+                        <Github aria-hidden="true" />
+                    </a>
+                </div>
+            </div>
+        </article>
+    );
+}
 
 export default function ProjectsV3() {
     return (
@@ -409,56 +519,9 @@ export default function ProjectsV3() {
                 </header>
 
                 <div className="projects-v3-grid">
-                    {projects.map((project, index) => {
-                        const illustration = illustrationStyles[index % illustrationStyles.length];
-                        const liveLink = project.link && project.link !== '#';
-
-                        return (
-                            <article className="projects-v3-card" key={project.title}>
-                                <div
-                                    className="projects-v3-art"
-                                    style={{
-                                        background: `radial-gradient(ellipse at 28% 18%, #fff8ed80 0%, transparent 60%), ${illustration.background}`,
-                                        '--art-accent': illustration.accent,
-                                    } as React.CSSProperties}
-                                    aria-hidden="true"
-                                >
-                                    <span className="projects-v3-art-index">{String(index + 1).padStart(2, '0')}</span>
-                                    <div className="projects-v3-art-icon">
-                                        <div>{project.icon}</div>
-                                    </div>
-                                </div>
-                                <div className="projects-v3-card-body">
-                                    <h2>{project.title}</h2>
-                                    <p className="projects-v3-description">{project.description}</p>
-                                    <div className="projects-v3-card-meta">
-                                        <div className="projects-v3-tags" aria-label="Technology stack">
-                                            {project.tags.map((tag) => (
-                                                <span className="projects-v3-tag" key={tag}>{tag}</span>
-                                            ))}
-                                        </div>
-                                        <div className="projects-v3-links">
-                                            {liveLink && (
-                                                <a className="projects-v3-link" href={project.link} target="_blank" rel="noopener noreferrer">
-                                                    Visit project <ArrowUpRight aria-hidden="true" />
-                                                </a>
-                                            )}
-                                        </div>
-                                        <a
-                                            className="projects-v3-link projects-v3-source"
-                                            href={project.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            title={`View ${project.title} on GitHub`}
-                                            aria-label={`View ${project.title} on GitHub`}
-                                        >
-                                            <Github aria-hidden="true" />
-                                        </a>
-                                    </div>
-                                </div>
-                            </article>
-                        );
-                    })}
+                    {projects.map((project, index) => (
+                        <ProjectCard key={project.title} project={project} index={index} />
+                    ))}
                 </div>
             </section>
         </main>
